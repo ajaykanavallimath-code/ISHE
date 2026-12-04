@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="skyGold" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#FDF7F4"/>
+      <stop offset="45%" stop-color="#FCEBC4"/>
+      <stop offset="100%" stop-color="#EAD4CA"/>
+    </linearGradient>
+    <radialGradient id="morningSun" cx="0.72" cy="0.22" r="0.42">
+      <stop offset="0%" stop-color="#FFF9E3"/>
+      <stop offset="35%" stop-color="#FBE094" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#FCEBC4" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#76947A"/>
+      <stop offset="100%" stop-color="#A8BD9E"/>
+    </linearGradient>
+    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#356845"/>
+      <stop offset="100%" stop-color="#53825E"/>
+    </linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5C1A28"/>
+      <stop offset="100%" stop-color="#29603B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#skyGold)"/>
+  <rect width="1440" height="900" fill="url(#morningSun)"/>
+
+  <!-- Distant misty Chikmagalur peaks -->
+  <path d="M0 440 Q240 310 510 385 Q820 470 1120 330 Q1300 260 1440 320 L1440 900 L0 900 Z" fill="url(#hillFar)" opacity="0.55"/>
+  <!-- Golden valley mist -->
+  <rect x="0" y="380" width="1440" height="170" fill="#FDF7F4" opacity="0.35"/>
+
+  <!-- Midground coffee estate slopes -->
+  <path d="M0 510 Q320 420 650 500 Q980 575 1440 450 L1440 900 L0 900 Z" fill="url(#hillMid)" opacity="0.82"/>
+
+  <!-- Foreground terraced coffee plantation -->
+  <path d="M0 620 Q360 545 760 635 Q1120 715 1440 595 L1440 900 L0 900 Z" fill="url(#hillNear)"/>
+
+  <!-- Golden sunbeams streaming through estate -->
+  <polygon points="960,0 1140,0 620,900 320,900" fill="#FDF7F4" opacity="0.24"/>
+  <polygon points="1180,0 1320,0 1050,900 840,900" fill="#FDF7F4" opacity="0.16"/>
+
+  <!-- Foreground coffee leaves and cherries -->
+  <g transform="translate(150, 680)">
+    <ellipse cx="0" cy="0" rx="58" ry="24" transform="rotate(-24)" fill="#24633A"/>
+    <ellipse cx="80" cy="18" rx="64" ry="26" transform="rotate(14)" fill="#5C1A28"/>
+    <ellipse cx="42" cy="-36" rx="48" ry="20" transform="rotate(-48)" fill="#2E7546"/>
+    <circle cx="38" cy="10" r="11" fill="#C93B2B"/>
+    <circle cx="58" cy="22" r="10" fill="#D95338"/>
+    <circle cx="18" cy="24" r="9" fill="#C78E6B"/>
+  </g>
+  <g transform="translate(1240, 650)">
+    <ellipse cx="0" cy="0" rx="62" ry="25" transform="rotate(20)" fill="#24633A"/>
+    <ellipse cx="-78" cy="22" rx="56" ry="22" transform="rotate(-18)" fill="#5C1A28"/>
+    <circle cx="-26" cy="12" r="10" fill="#C93B2B"/>
+    <circle cx="-46" cy="26" r="11" fill="#C78E6B"/>
+  </g>
+</svg>

@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <defs>
+    <linearGradient id="bgInstant" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDF7F4"/>
+      <stop offset="60%" stop-color="#F7EAE4"/>
+      <stop offset="100%" stop-color="#EAD4CA"/>
+    </linearGradient>
+    <linearGradient id="jarGlass" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="20%" stop-color="#FDF7F4" stop-opacity="0.22"/>
+      <stop offset="82%" stop-color="#FDF7F4" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.68"/>
+    </linearGradient>
+    <linearGradient id="goldLid" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8A611F"/>
+      <stop offset="30%" stop-color="#E5BC5E"/>
+      <stop offset="60%" stop-color="#F9E5A9"/>
+      <stop offset="100%" stop-color="#8A611F"/>
+    </linearGradient>
+    <linearGradient id="granules" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6B4223"/>
+      <stop offset="50%" stop-color="#4A2C16"/>
+      <stop offset="100%" stop-color="#2D180A"/>
+    </linearGradient>
+    <linearGradient id="porcelain" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#EAD4CA"/>
+      <stop offset="35%" stop-color="#FFFDF8"/>
+      <stop offset="100%" stop-color="#DEC6A0"/>
+    </linearGradient>
+    <filter id="drop" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#4A252E" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#bgInstant)"/>
+  <ellipse cx="300" cy="140" rx="450" ry="320" fill="#FCE2D6" opacity="0.45"/>
+
+  <!-- Linen table -->
+  <path d="M0 630 L1200 630 L1200 900 L0 900 Z" fill="#EAD4CA" opacity="0.65"/>
+
+  <!-- Coffee Glass Jar -->
+  <g transform="translate(320, 210)" filter="url(#drop)">
+    <ellipse cx="165" cy="492" rx="150" ry="26" fill="#4A252E" opacity="0.22"/>
+    <!-- Jar body -->
+    <rect x="20" y="70" width="290" height="415" rx="44" fill="url(#jarGlass)" stroke="#C78E6B" stroke-opacity="0.45" stroke-width="2.5"/>
+    <!-- Coffee granules inside -->
+    <rect x="34" y="160" width="262" height="310" rx="30" fill="url(#granules)"/>
+    <!-- Granule texture dots -->
+    <g fill="#8B5A2B" opacity="0.45">
+      <circle cx="80" cy="210" r="6"/><circle cx="130" cy="195" r="5"/><circle cx="200" cy="225" r="7"/>
+      <circle cx="245" cy="198" r="5"/><circle cx="95" cy="275" r="7"/><circle cx="170" cy="285" r="5"/>
+      <circle cx="235" cy="265" r="6"/><circle cx="125" cy="420" r="6"/><circle cx="215" cy="435" r="5"/>
+    </g>
+    <!-- Green & Gold ISHE Label -->
+    <rect x="52" y="245" width="226" height="142" rx="12" fill="#5C1A28" stroke="#C78E6B" stroke-width="3"/>
+    <rect x="62" y="255" width="206" height="122" rx="8" fill="none" stroke="#C78E6B" stroke-opacity="0.6" stroke-width="1.2"/>
+    <text x="165" y="316" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="bold" letter-spacing="8" fill="#F5DF9D">ISHE</text>
+    <text x="165" y="348" text-anchor="middle" font-family="sans-serif" font-size="14" letter-spacing="4" fill="#FDF7F4">INSTANT COFFEE</text>
+    <!-- Gold Lid -->
+    <rect x="44" y="18" width="242" height="58" rx="16" fill="url(#goldLid)"/>
+    <rect x="36" y="64" width="258" height="14" rx="7" fill="#C78E6B"/>
+    <!-- Glass specular highlight -->
+    <rect x="42" y="92" width="18" height="360" rx="9" fill="#FFFFFF" opacity="0.32"/>
+  </g>
+
+  <!-- Brass Spoon with coffee granules -->
+  <g transform="translate(650, 680) rotate(-12)" filter="url(#drop)">
+    <rect x="0" y="0" width="260" height="14" rx="7" fill="url(#goldLid)"/>
+    <ellipse cx="-24" cy="7" rx="44" ry="24" fill="url(#goldLid)"/>
+    <ellipse cx="-24" cy="5" rx="32" ry="14" fill="#4A2C16"/>
+  </g>
+
+  <!-- Porcelain Cup & Saucer -->
+  <g transform="translate(860, 470)" filter="url(#drop)">
+    <ellipse cx="0" cy="215" rx="155" ry="26" fill="#4A252E" opacity="0.2"/>
+    <ellipse cx="0" cy="195" rx="150" ry="30" fill="url(#porcelain)"/>
+    <ellipse cx="0" cy="192" rx="146" ry="27" fill="none" stroke="#C78E6B" stroke-width="2.5"/>
+    <!-- Handle -->
+    <path d="M96 68 C154 68 154 148 92 148" fill="none" stroke="#FDF7F4" stroke-width="18" stroke-linecap="round"/>
+    <path d="M96 68 C154 68 154 148 92 148" fill="none" stroke="#C78E6B" stroke-width="3" stroke-linecap="round"/>
+    <!-- Cup body -->
+    <path d="M-105 30 L-82 178 Q0 206 82 178 L105 30 Z" fill="url(#porcelain)"/>
+    <ellipse cx="0" cy="30" rx="105" ry="23" fill="#FFFDF8" stroke="#C78E6B" stroke-width="2.5"/>
+    <ellipse cx="0" cy="34" rx="94" ry="18" fill="#4E2D16"/>
+    <ellipse cx="-14" cy="34" rx="42" ry="8" fill="#A96D4B" opacity="0.45"/>
+    <!-- Steam -->
+    <path d="M-24 -8 Q-44 -48 -18 -86" fill="none" stroke="#FDF7F4" stroke-width="4" stroke-linecap="round" opacity="0.65"/>
+    <path d="M26 -14 Q46 -54 20 -92" fill="none" stroke="#FDF7F4" stroke-width="3.5" stroke-linecap="round" opacity="0.55"/>
+  </g>
+</svg>
