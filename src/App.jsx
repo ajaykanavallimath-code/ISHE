@@ -6,6 +6,9 @@ import originalCoffeePouchImg from './assets/original/ishe-coffee-pouch.jpg';
 import originalBrandCardImg from './assets/original/ishe-brand-card.jpg';
 import originalLogoPortraitImg from './assets/original/ishe-logo-portrait.jpg';
 import originalLogoCircleImg from './assets/original/ishe-logo-circle.jpg';
+import originalInstantCoffeeImg from './assets/original/ishe-instant-coffee.jpg';
+import originalBlackCoffeeImg from './assets/original/ishe-black-coffee.jpg';
+import coffeeRoastingImg from './assets/products/coffee-roasting.jpg';
 import {
   Phone,
   MessageCircle,
@@ -23,6 +26,8 @@ import {
   Maximize2,
   ChevronRight,
   Info,
+  Volume2,
+  VolumeX,
 } from 'lucide-react';
 
 /**
@@ -232,22 +237,22 @@ const ProductVisual = ({ type }) => {
   }
   if (type === 'instant') {
     return (
-      <div className="w-full max-w-[225px] mx-auto rounded-full overflow-hidden border-2 border-[#C78E6B]/60 shadow-xl bg-[#FDF7F4] transform group-hover:scale-105 transition-transform duration-700">
+      <div className="w-full max-w-[205px] mx-auto rounded-2xl overflow-hidden border-2 border-[#C78E6B]/60 shadow-xl bg-[#FDF7F4] transform group-hover:scale-105 transition-transform duration-700">
         <img
-          src={originalLogoCircleImg}
-          alt="ISHE Instant Coffee Official Emblem"
+          src={originalInstantCoffeeImg}
+          alt="ISHE Instant Coffee From Chikmagalur 2g Sachet"
           loading="lazy"
-          className="w-full h-auto object-contain block"
+          className="w-full max-h-[265px] mx-auto object-contain block"
         />
       </div>
     );
   }
   if (type === 'roast') {
     return (
-      <div className="w-full max-w-[215px] mx-auto rounded-3xl overflow-hidden border-2 border-[#C78E6B]/60 shadow-xl bg-[#1a110b] transform group-hover:scale-105 transition-transform duration-700">
+      <div className="w-full max-w-[285px] mx-auto rounded-3xl overflow-hidden border-2 border-[#C78E6B]/60 shadow-xl bg-[#FDF7F4] transform group-hover:scale-105 transition-transform duration-700">
         <img
-          src={originalMonogramImg}
-          alt="ISHE Custom Roasting Twin Coffee Bean Monogram"
+          src={coffeeRoastingImg}
+          alt="Freshly roasted coffee seeds tumbling in a copper coffee roaster cooling tray"
           loading="lazy"
           className="w-full h-auto object-contain block"
         />
@@ -256,20 +261,329 @@ const ProductVisual = ({ type }) => {
   }
   // 100% Arabica Black Coffee Powder
   return (
-    <div className="w-full max-w-[285px] mx-auto rounded-3xl overflow-hidden border-2 border-[#C78E6B]/60 shadow-xl bg-[#FDF7F4] transform group-hover:scale-105 transition-transform duration-700">
+    <div className="w-full max-w-[245px] mx-auto rounded-3xl overflow-hidden border-2 border-[#C78E6B]/60 shadow-xl bg-[#FDF7F4] transform group-hover:scale-105 transition-transform duration-700">
       <img
-        src={originalBrandCardImg}
-        alt="ISHE 100% Arabica Black Coffee Powder & Roasted Coffee Beans"
+        src={originalBlackCoffeeImg}
+        alt="ISHE Black Coffee Instant 100% Pure Coffee Pouch"
         loading="lazy"
-        className="w-full h-auto object-contain block"
+        className="w-full max-h-[265px] mx-auto object-contain block"
       />
     </div>
   );
 };
 
-// --- 5. THREE.JS 3D HERO EXPERIENCE (Bundled Three.js + Burgundy & Pearl Scene) ---
+// --- 5. THREE.JS 3D TRADITIONAL BRASS/BRONZE DAVARA & TUMBLER POUR, SMOKE & WATER-POUR SOUND ---
+const createSmokeTexture = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = 128;
+  canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  const grad = ctx.createRadialGradient(64, 64, 6, 64, 64, 62);
+  grad.addColorStop(0, 'rgba(255, 250, 245, 0.72)');
+  grad.addColorStop(0.45, 'rgba(253, 244, 236, 0.34)');
+  grad.addColorStop(1, 'rgba(253, 244, 236, 0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+};
+
+const createBrassEngravedTextures = () => {
+  const w = 1024;
+  const h = 256;
+
+  // Color map: warm brushed brass/bronze with engraved South Indian dot + zigzag bands
+  const colorCanvas = document.createElement('canvas');
+  colorCanvas.width = w;
+  colorCanvas.height = h;
+  const cctx = colorCanvas.getContext('2d');
+
+  const grad = cctx.createLinearGradient(0, 0, w, 0);
+  grad.addColorStop(0, '#BA8A34');
+  grad.addColorStop(0.28, '#D7AC56');
+  grad.addColorStop(0.55, '#B6832E');
+  grad.addColorStop(0.82, '#DFB662');
+  grad.addColorStop(1, '#BA8A34');
+  cctx.fillStyle = grad;
+  cctx.fillRect(0, 0, w, h);
+
+  // Subtle horizontal brushed-metal lines
+  cctx.strokeStyle = 'rgba(255, 240, 200, 0.12)';
+  cctx.lineWidth = 1;
+  for (let y = 0; y < h; y += 3) {
+    cctx.beginPath();
+    cctx.moveTo(0, y);
+    cctx.lineTo(w, y);
+    cctx.stroke();
+  }
+
+  // Bump map
+  const bumpCanvas = document.createElement('canvas');
+  bumpCanvas.width = w;
+  bumpCanvas.height = h;
+  const bctx = bumpCanvas.getContext('2d');
+  bctx.fillStyle = '#c8c8c8';
+  bctx.fillRect(0, 0, w, h);
+
+  const drawEngravedPattern = (ctx2d, dotColor, zigColor) => {
+    const step = 32;
+    // Upper & lower dotted bands
+    [76, 180].forEach((rowY) => {
+      ctx2d.fillStyle = dotColor;
+      for (let x = 8; x < w; x += step / 2) {
+        ctx2d.beginPath();
+        ctx2d.arc(x, rowY, 3.2, 0, Math.PI * 2);
+        ctx2d.fill();
+      }
+    });
+
+    // Zigzag dotted chevron border
+    ctx2d.fillStyle = zigColor;
+    for (let x = 0; x < w; x += step) {
+      const pts = [
+        [x, 128],
+        [x + step * 0.25, 110],
+        [x + step * 0.5, 96],
+        [x + step * 0.75, 110],
+        [x + step, 128],
+        [x + step * 0.25, 146],
+        [x + step * 0.5, 160],
+        [x + step * 0.75, 146],
+      ];
+      pts.forEach(([px, py]) => {
+        ctx2d.beginPath();
+        ctx2d.arc(px, py, 2.8, 0, Math.PI * 2);
+        ctx2d.fill();
+      });
+    }
+  };
+
+  drawEngravedPattern(cctx, '#523410', '#4A2E0D');
+  drawEngravedPattern(bctx, '#282828', '#202020');
+
+  const map = new THREE.CanvasTexture(colorCanvas);
+  map.wrapS = THREE.RepeatWrapping;
+  map.needsUpdate = true;
+
+  const bumpMap = new THREE.CanvasTexture(bumpCanvas);
+  bumpMap.wrapS = THREE.RepeatWrapping;
+  bumpMap.needsUpdate = true;
+
+  return { map, bumpMap };
+};
+
+const createCoffeeFoamTexture = () => {
+  const size = 512;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  const bg = ctx.createRadialGradient(256, 256, 25, 256, 256, 256);
+  bg.addColorStop(0, '#EAD0AA');
+  bg.addColorStop(0.55, '#D7A972');
+  bg.addColorStop(0.88, '#B67D42');
+  bg.addColorStop(1, '#855022');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, size, size);
+
+  // Frothy South Indian filter coffee micro-bubbles
+  for (let i = 0; i < 520; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const dist = Math.sqrt(Math.random()) * 240;
+    const x = 256 + Math.cos(angle) * dist;
+    const y = 256 + Math.sin(angle) * dist;
+    const r = 1.5 + Math.random() * 6.5;
+
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fillStyle =
+      Math.random() > 0.45 ? 'rgba(255, 244, 224, 0.52)' : 'rgba(150, 95, 45, 0.28)';
+    ctx.fill();
+
+    if (r > 4.2) {
+      ctx.beginPath();
+      ctx.arc(x - r * 0.28, y - r * 0.28, r * 0.32, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 252, 245, 0.72)';
+      ctx.fill();
+    }
+  }
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.needsUpdate = true;
+  return texture;
+};
+
+const createCoffeePourAudio = () => {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) return null;
+
+  const ctx = new AudioCtx();
+  const masterGain = ctx.createGain();
+  masterGain.gain.value = 0.0001;
+  masterGain.connect(ctx.destination);
+
+  // Seamless 3-second realistic liquid pouring noise buffer
+  const bufferSize = ctx.sampleRate * 3;
+  const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  let lastOut = 0;
+  for (let i = 0; i < bufferSize; i++) {
+    const white = Math.random() * 2 - 1;
+    data[i] = (lastOut + 0.1 * white) / 1.1;
+    lastOut = data[i];
+    data[i] *= 2.8;
+  }
+
+  const noiseSrc = ctx.createBufferSource();
+  noiseSrc.buffer = noiseBuffer;
+  noiseSrc.loop = true;
+
+  // Main steady water/coffee stream body
+  const streamFilter = ctx.createBiquadFilter();
+  streamFilter.type = 'bandpass';
+  streamFilter.frequency.value = 880;
+  streamFilter.Q.value = 0.95;
+
+  // Crisp water-hitting-liquid splash layer
+  const splashFilter = ctx.createBiquadFilter();
+  splashFilter.type = 'bandpass';
+  splashFilter.frequency.value = 2350;
+  splashFilter.Q.value = 1.15;
+
+  // Hollow brass tumbler resonance layer
+  const cupResonance = ctx.createBiquadFilter();
+  cupResonance.type = 'bandpass';
+  cupResonance.frequency.value = 540;
+  cupResonance.Q.value = 3.2;
+
+  const streamGain = ctx.createGain();
+  streamGain.gain.value = 0.48;
+
+  const splashGain = ctx.createGain();
+  splashGain.gain.value = 0.24;
+
+  const cupGain = ctx.createGain();
+  cupGain.gain.value = 0.22;
+
+  // Gentle organic flow modulation
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 0.28;
+  const lfoGain = ctx.createGain();
+  lfoGain.gain.value = 160;
+  lfo.connect(lfoGain);
+  lfoGain.connect(streamFilter.frequency);
+  lfoGain.connect(cupResonance.frequency);
+
+  noiseSrc.connect(streamFilter);
+  streamFilter.connect(streamGain);
+  streamGain.connect(masterGain);
+
+  noiseSrc.connect(splashFilter);
+  splashFilter.connect(splashGain);
+  splashGain.connect(masterGain);
+
+  noiseSrc.connect(cupResonance);
+  cupResonance.connect(cupGain);
+  cupGain.connect(masterGain);
+
+  noiseSrc.start();
+  lfo.start();
+
+  // Realistic organic water-droplet splashes into the lower tumbler
+  let alive = true;
+  let timerId = null;
+
+  const scheduleDroplet = () => {
+    if (!alive) return;
+    if (ctx.state === 'running') {
+      const now = ctx.currentTime;
+      const dropOsc = ctx.createOscillator();
+      const dropGain = ctx.createGain();
+      const startFreq = 720 + Math.random() * 950;
+      dropOsc.type = 'sine';
+      dropOsc.frequency.setValueAtTime(startFreq, now);
+      dropOsc.frequency.exponentialRampToValueAtTime(startFreq * 1.55, now + 0.045);
+
+      dropGain.gain.setValueAtTime(0.028 + Math.random() * 0.02, now);
+      dropGain.gain.exponentialRampToValueAtTime(0.0004, now + 0.055);
+
+      dropOsc.connect(dropGain);
+      dropGain.connect(masterGain);
+      dropOsc.start(now);
+      dropOsc.stop(now + 0.065);
+    }
+    timerId = window.setTimeout(scheduleDroplet, 75 + Math.random() * 110);
+  };
+  scheduleDroplet();
+
+  return {
+    start: async () => {
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
+      }
+      masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.65, ctx.currentTime + 0.35);
+    },
+    pause: () => {
+      if (ctx.state === 'running') {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.25);
+      }
+    },
+    destroy: () => {
+      alive = false;
+      if (timerId) window.clearTimeout(timerId);
+      try {
+        noiseSrc.stop();
+        lfo.stop();
+        ctx.close();
+      } catch {
+        // Ignore already-closed audio context errors
+      }
+    },
+  };
+};
+
 const HeroThreeDCanvas = () => {
   const mountRef = useRef(null);
+  const audioRef = useRef(null);
+  const mutedByUserRef = useRef(false);
+  const [soundOn, setSoundOn] = useState(false);
+
+  const toggleSound = async (e) => {
+    if (e) e.stopPropagation();
+    if (!audioRef.current) {
+      audioRef.current = createCoffeePourAudio();
+    }
+    if (!audioRef.current) return;
+
+    if (soundOn) {
+      mutedByUserRef.current = true;
+      audioRef.current.pause();
+      setSoundOn(false);
+    } else {
+      mutedByUserRef.current = false;
+      await audioRef.current.start();
+      setSoundOn(true);
+    }
+  };
+
+  const handleSceneInteractionStart = async () => {
+    if (mutedByUserRef.current || soundOn) return;
+    if (!audioRef.current) {
+      audioRef.current = createCoffeePourAudio();
+    }
+    if (audioRef.current) {
+      try {
+        await audioRef.current.start();
+        setSoundOn(true);
+      } catch {
+        // Browser may require explicit button click
+      }
+    }
+  };
 
   useEffect(() => {
     if (!mountRef.current) return;
@@ -279,138 +593,322 @@ const HeroThreeDCanvas = () => {
 
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
-      42,
+      40,
       container.clientWidth / container.clientHeight,
       0.1,
       100
     );
-    camera.position.set(0, 1.4, 7.2);
+    camera.position.set(0, 1.15, 7.8);
 
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true, powerPreference: 'high-performance' });
+    const renderer = new THREE.WebGLRenderer({
+      alpha: true,
+      antialias: true,
+      powerPreference: 'high-performance',
+    });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.2;
+    renderer.toneMappingExposure = 1.25;
     container.appendChild(renderer.domElement);
 
-    const ambientLight = new THREE.AmbientLight(0xfdf7f4, 1.45);
+    const ambientLight = new THREE.AmbientLight(0xfff6ec, 1.6);
     scene.add(ambientLight);
 
-    const sunLight = new THREE.DirectionalLight(0xffe4d6, 1.85);
-    sunLight.position.set(5, 8, 6);
-    scene.add(sunLight);
+    const keyLight = new THREE.DirectionalLight(0xffe7c7, 2.45);
+    keyLight.position.set(5, 8, 6);
+    scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xc78e6b, 1.15);
-    rimLight.position.set(-6, 4, -4);
-    scene.add(rimLight);
+    const bronzeRimLight = new THREE.DirectionalLight(0xd9a84e, 1.55);
+    bronzeRimLight.position.set(-6, 4, -4);
+    scene.add(bronzeRimLight);
+
+    const specPoint = new THREE.PointLight(0xfff3df, 1.5, 12);
+    specPoint.position.set(1.2, 2.8, 4.2);
+    scene.add(specPoint);
 
     const heroGroup = new THREE.Group();
     scene.add(heroGroup);
 
-    const cupGroup = new THREE.Group();
-    cupGroup.position.set(0, -0.55, 0);
-    heroGroup.add(cupGroup);
+    // Procedural Engraved Brass/Bronze & Frothy Coffee Foam Textures
+    const engravedTex = createBrassEngravedTextures();
+    const foamTexture = createCoffeeFoamTexture();
 
-    const pearlMat = new THREE.MeshStandardMaterial({
-      color: 0xfdf7f4,
-      roughness: 0.2,
-      metalness: 0.08,
-    });
-    const roseGoldMat = new THREE.MeshStandardMaterial({
-      color: 0xc78e6b,
+    const brassSmoothMat = new THREE.MeshStandardMaterial({
+      color: 0xc99a3e,
       roughness: 0.22,
-      metalness: 0.86,
+      metalness: 0.88,
     });
-    const burgundyMat = new THREE.MeshStandardMaterial({
-      color: 0x5c1a28,
-      roughness: 0.3,
-      metalness: 0.14,
+    const brassBrightMat = new THREE.MeshStandardMaterial({
+      color: 0xe3bb64,
+      roughness: 0.16,
+      metalness: 0.92,
+    });
+    const brassEngravedMat = new THREE.MeshStandardMaterial({
+      map: engravedTex.map,
+      bumpMap: engravedTex.bumpMap,
+      bumpScale: 0.035,
+      roughness: 0.28,
+      metalness: 0.82,
+      side: THREE.DoubleSide,
+    });
+    const foamMat = new THREE.MeshStandardMaterial({
+      map: foamTexture,
+      roughness: 0.38,
+      metalness: 0.05,
     });
 
-    const saucer = new THREE.Mesh(new THREE.CylinderGeometry(1.65, 1.15, 0.14, 48), pearlMat);
-    saucer.position.y = -0.82;
-    cupGroup.add(saucer);
+    // --- 1. LOWER DAVARA & NESTED TUMBLER (Matching uploaded traditional South Indian photo) ---
+    const lowerGroup = new THREE.Group();
+    lowerGroup.position.set(-0.22, -1.02, 0);
+    heroGroup.add(lowerGroup);
 
-    const saucerRim = new THREE.Mesh(new THREE.TorusGeometry(1.64, 0.025, 16, 64), roseGoldMat);
-    saucerRim.rotation.x = Math.PI / 2;
-    saucerRim.position.y = -0.75;
-    cupGroup.add(saucerRim);
-
-    const points = [
-      new THREE.Vector2(0.0, -0.74),
-      new THREE.Vector2(0.68, -0.74),
-      new THREE.Vector2(0.95, -0.2),
-      new THREE.Vector2(1.12, 0.55),
-      new THREE.Vector2(1.06, 0.55),
-      new THREE.Vector2(0.88, -0.18),
-      new THREE.Vector2(0.0, -0.62),
+    // Wide Cylindrical Davara Bowl with flared rolled rim (no handle)
+    const davaraProfile = [
+      new THREE.Vector2(0.0, -0.78),
+      new THREE.Vector2(1.16, -0.78),
+      new THREE.Vector2(1.22, -0.7),
+      new THREE.Vector2(1.24, -0.02),
+      new THREE.Vector2(1.48, 0.1),
+      new THREE.Vector2(1.52, 0.06),
+      new THREE.Vector2(1.44, 0.02),
+      new THREE.Vector2(1.18, -0.06),
+      new THREE.Vector2(1.15, -0.72),
+      new THREE.Vector2(0.0, -0.72),
     ];
-    const cupMesh = new THREE.Mesh(new THREE.LatheGeometry(points, 48), pearlMat);
-    cupGroup.add(cupMesh);
-
-    const burgundyBand = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.045, 0.995, 0.24, 48, 1, true),
-      burgundyMat
+    const davaraMesh = new THREE.Mesh(
+      new THREE.LatheGeometry(davaraProfile, 64),
+      brassSmoothMat
     );
-    burgundyBand.position.y = 0.08;
-    cupGroup.add(burgundyBand);
+    lowerGroup.add(davaraMesh);
 
-    const cupRim = new THREE.Mesh(new THREE.TorusGeometry(1.09, 0.03, 16, 64), roseGoldMat);
-    cupRim.rotation.x = Math.PI / 2;
-    cupRim.position.y = 0.55;
-    cupGroup.add(cupRim);
-
-    const handleCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(1.02, 0.35, 0),
-      new THREE.Vector3(1.52, 0.28, 0),
-      new THREE.Vector3(1.48, -0.25, 0),
-      new THREE.Vector3(0.88, -0.35, 0),
-    ]);
-    const handleMesh = new THREE.Mesh(new THREE.TubeGeometry(handleCurve, 28, 0.065, 14, false), roseGoldMat);
-    cupGroup.add(handleMesh);
-
-    const coffeeSurface = new THREE.Mesh(
-      new THREE.CircleGeometry(1.04, 48),
-      new THREE.MeshStandardMaterial({ color: 0x4a252e, roughness: 0.16, metalness: 0.15 })
+    // Engraved dotted + zigzag band wrapped around the Davara outer wall
+    const davaraEngravedBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.255, 1.225, 0.62, 64, 1, true),
+      brassEngravedMat
     );
-    coffeeSurface.rotation.x = -Math.PI / 2;
-    coffeeSurface.position.y = 0.42;
-    cupGroup.add(coffeeSurface);
+    davaraEngravedBand.position.y = -0.37;
+    lowerGroup.add(davaraEngravedBand);
 
-    const cremaRing = new THREE.Mesh(
-      new THREE.RingGeometry(0.45, 0.98, 48),
-      new THREE.MeshBasicMaterial({ color: 0xd8a484, side: THREE.DoubleSide, transparent: true, opacity: 0.65 })
+    const davaraLipRim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.48, 0.028, 16, 64),
+      brassBrightMat
     );
-    cremaRing.rotation.x = -Math.PI / 2;
-    cremaRing.position.y = 0.425;
-    cupGroup.add(cremaRing);
+    davaraLipRim.rotation.x = Math.PI / 2;
+    davaraLipRim.position.y = 0.08;
+    lowerGroup.add(davaraLipRim);
 
-    const pouringStream = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.035, 0.065, 2.4, 20),
-      new THREE.MeshStandardMaterial({
-        color: 0x54282e,
-        roughness: 0.14,
-        metalness: 0.2,
+    // Lower Tumbler nested inside the Davara (rising above Davara rim)
+    const lowerTumblerProfile = [
+      new THREE.Vector2(0.0, -0.58),
+      new THREE.Vector2(0.68, -0.58),
+      new THREE.Vector2(0.84, 0.1),
+      new THREE.Vector2(0.92, 0.64),
+      new THREE.Vector2(1.14, 0.78),
+      new THREE.Vector2(1.16, 0.74),
+      new THREE.Vector2(1.08, 0.7),
+      new THREE.Vector2(0.87, 0.58),
+      new THREE.Vector2(0.64, -0.5),
+      new THREE.Vector2(0.0, -0.5),
+    ];
+    const lowerTumblerMesh = new THREE.Mesh(
+      new THREE.LatheGeometry(lowerTumblerProfile, 64),
+      brassSmoothMat
+    );
+    lowerGroup.add(lowerTumblerMesh);
+
+    // Engraved dotted + zigzag band around upper wall of the lower Tumbler
+    const lowerTumblerBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.925, 0.85, 0.44, 64, 1, true),
+      brassEngravedMat
+    );
+    lowerTumblerBand.position.y = 0.36;
+    lowerGroup.add(lowerTumblerBand);
+
+    const lowerTumblerLip = new THREE.Mesh(
+      new THREE.TorusGeometry(1.14, 0.025, 16, 64),
+      brassBrightMat
+    );
+    lowerTumblerLip.rotation.x = Math.PI / 2;
+    lowerTumblerLip.position.y = 0.76;
+    lowerGroup.add(lowerTumblerLip);
+
+    // Bubbly Frothy Filter Coffee Surface inside the Lower Tumbler
+    const lowerCoffeeSurface = new THREE.Mesh(new THREE.CircleGeometry(0.91, 48), foamMat);
+    lowerCoffeeSurface.rotation.x = -Math.PI / 2;
+    lowerCoffeeSurface.position.y = 0.62;
+    lowerGroup.add(lowerCoffeeSurface);
+
+    const cremaRipple = new THREE.Mesh(
+      new THREE.RingGeometry(0.12, 0.38, 48),
+      new THREE.MeshBasicMaterial({
+        color: 0xf4dcba,
+        side: THREE.DoubleSide,
         transparent: true,
-        opacity: 0.92,
+        opacity: 0.76,
       })
     );
-    pouringStream.position.set(0.18, 1.55, 0);
-    pouringStream.rotation.z = -0.14;
-    cupGroup.add(pouringStream);
+    cremaRipple.rotation.x = -Math.PI / 2;
+    cremaRipple.position.y = 0.628;
+    lowerGroup.add(cremaRipple);
 
-    const outerHalo = new THREE.Mesh(new THREE.TorusGeometry(2.35, 0.018, 16, 96), roseGoldMat);
-    outerHalo.rotation.x = Math.PI / 2.6;
-    outerHalo.rotation.y = 0.25;
-    heroGroup.add(outerHalo);
+    // --- 2. UPPER POURING TUMBLER (Pivoted right at its pouring lip so stream never detaches) ---
+    const lipWorldPos = new THREE.Vector3(-0.02, 1.62, 0);
+    const upperPivot = new THREE.Group();
+    upperPivot.position.copy(lipWorldPos);
+    heroGroup.add(upperPivot);
 
-    const innerHalo = new THREE.Mesh(new THREE.TorusGeometry(1.95, 0.012, 16, 96), roseGoldMat);
-    innerHalo.rotation.x = -Math.PI / 3;
-    innerHalo.rotation.y = -0.3;
-    heroGroup.add(innerHalo);
+    const upperTiltAngle = 0.84;
+    const upperGroup = new THREE.Group();
+    upperGroup.rotation.z = upperTiltAngle;
+    // Offset cup so its inner pouring lip (-0.84, 0.56, 0) sits exactly at upperPivot's (0, 0, 0)
+    const lipOffset = new THREE.Vector3(-0.84, 0.56, 0).applyAxisAngle(
+      new THREE.Vector3(0, 0, 1),
+      upperTiltAngle
+    );
+    upperGroup.position.set(-lipOffset.x, -lipOffset.y, 0);
+    upperPivot.add(upperGroup);
 
+    const upperTumblerProfile = [
+      new THREE.Vector2(0.0, -0.56),
+      new THREE.Vector2(0.56, -0.56),
+      new THREE.Vector2(0.7, 0.08),
+      new THREE.Vector2(0.76, 0.52),
+      new THREE.Vector2(0.95, 0.64),
+      new THREE.Vector2(0.96, 0.6),
+      new THREE.Vector2(0.9, 0.57),
+      new THREE.Vector2(0.72, 0.47),
+      new THREE.Vector2(0.52, -0.48),
+      new THREE.Vector2(0.0, -0.48),
+    ];
+    const upperTumblerMesh = new THREE.Mesh(
+      new THREE.LatheGeometry(upperTumblerProfile, 56),
+      brassSmoothMat
+    );
+    upperGroup.add(upperTumblerMesh);
+
+    const upperTumblerBand = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.765, 0.65, 0.46, 56, 1, true),
+      brassEngravedMat
+    );
+    upperTumblerBand.position.y = 0.14;
+    upperGroup.add(upperTumblerBand);
+
+    const upperTumblerLip = new THREE.Mesh(
+      new THREE.TorusGeometry(0.94, 0.022, 16, 56),
+      brassBrightMat
+    );
+    upperTumblerLip.rotation.x = Math.PI / 2;
+    upperTumblerLip.position.y = 0.62;
+    upperGroup.add(upperTumblerLip);
+
+    // Keep coffee inside upper tumbler visually level with gravity right up to the pouring lip
+    const upperCoffee = new THREE.Mesh(new THREE.CircleGeometry(0.58, 40), foamMat);
+    upperCoffee.rotation.order = 'ZYX';
+    upperCoffee.rotation.z = -upperTiltAngle * 0.68;
+    upperCoffee.rotation.x = -Math.PI / 2;
+    upperCoffee.position.set(-0.12, 0.38, 0);
+    upperGroup.add(upperCoffee);
+
+    // --- 3. TAPERED FALLING FROTHY COFFEE STREAM (Lip -> Exact Center of Lower Tumbler) ---
+    const pourCurve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(lipWorldPos.x, lipWorldPos.y, 0),
+      new THREE.Vector3(-0.12, 1.15, 0),
+      new THREE.Vector3(-0.19, 0.42, 0),
+      new THREE.Vector3(-0.22, -0.43, 0),
+    ]);
+
+    const streamSegs = 44;
+    const radialSegs = 16;
+    const streamGeo = new THREE.TubeGeometry(pourCurve, streamSegs, 1, radialSegs, false);
+    // Taper radius realistically from 0.068 at the brass lip down to 0.026 at impact
+    const posAttr = streamGeo.attributes.position;
+    const ringVerts = radialSegs + 1;
+    for (let i = 0; i <= streamSegs; i++) {
+      const u = i / streamSegs;
+      const center = pourCurve.getPointAt(u);
+      const r = 0.068 * (1 - u * 0.62);
+      for (let j = 0; j < ringVerts; j++) {
+        const idx = i * ringVerts + j;
+        const vx = posAttr.getX(idx) - center.x;
+        const vy = posAttr.getY(idx) - center.y;
+        const vz = posAttr.getZ(idx) - center.z;
+        posAttr.setXYZ(idx, center.x + vx * r, center.y + vy * r, center.z + vz * r);
+      }
+    }
+    streamGeo.computeVertexNormals();
+
+    const streamMesh = new THREE.Mesh(
+      streamGeo,
+      new THREE.MeshStandardMaterial({
+        color: 0xb0733d,
+        roughness: 0.16,
+        metalness: 0.14,
+        emissive: 0x6b3c18,
+        emissiveIntensity: 0.25,
+      })
+    );
+    heroGroup.add(streamMesh);
+
+    const streamBeads = [];
+    const beadGeo = new THREE.SphereGeometry(0.032, 12, 12);
+    const beadMat = new THREE.MeshStandardMaterial({
+      color: 0xedd0a3,
+      roughness: 0.18,
+      metalness: 0.18,
+    });
+    for (let i = 0; i < 10; i++) {
+      const bead = new THREE.Mesh(beadGeo, beadMat);
+      heroGroup.add(bead);
+      streamBeads.push({ mesh: bead, offset: i / 10 });
+    }
+
+    // Center splash foam droplets bouncing slightly on the lower cup's coffee surface
+    const splashDrops = [];
+    for (let i = 0; i < 6; i++) {
+      const drop = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), beadMat);
+      heroGroup.add(drop);
+      splashDrops.push({
+        mesh: drop,
+        angle: (i / 6) * Math.PI * 2,
+        phase: i / 6,
+      });
+    }
+
+    // --- 4. REALISTIC RISING COFFEE SMOKE / STEAM WISPS ---
+    const smokeTexture = createSmokeTexture();
+    const smokeWisps = [];
+    const isMobile = window.innerWidth < 768;
+    const smokeCount = isMobile ? 16 : 26;
+
+    for (let i = 0; i < smokeCount; i++) {
+      const spriteMat = new THREE.SpriteMaterial({
+        map: smokeTexture,
+        color: 0xfff8f2,
+        transparent: true,
+        opacity: 0,
+        depthWrite: false,
+      });
+      const sprite = new THREE.Sprite(spriteMat);
+      const fromUpper = i >= smokeCount - 6;
+      const originX = fromUpper ? 0.96 : -0.22;
+      const originY = fromUpper ? 1.72 : -0.35;
+      heroGroup.add(sprite);
+      smokeWisps.push({
+        sprite,
+        mat: spriteMat,
+        originX: originX + (Math.random() - 0.5) * 0.42,
+        originY,
+        originZ: (Math.random() - 0.5) * 0.38,
+        phase: Math.random(),
+        speed: 0.2 + Math.random() * 0.14,
+        drift: 0.18 + Math.random() * 0.18,
+        maxScale: fromUpper ? 0.85 : 1.25 + Math.random() * 0.45,
+      });
+    }
+
+    // --- 5. FLOATING ROASTED COFFEE BEANS ---
     const beans = [];
-    const beanGeo = new THREE.SphereGeometry(0.16, 20, 16);
+    const beanGeo = new THREE.SphereGeometry(0.14, 18, 14);
     beanGeo.scale(0.75, 1.15, 0.58);
     const beanMat = new THREE.MeshStandardMaterial({
       color: 0x4e242b,
@@ -418,58 +916,32 @@ const HeroThreeDCanvas = () => {
       metalness: 0.12,
     });
 
-    const isMobile = window.innerWidth < 768;
-    const beanCount = isMobile ? 14 : 24;
-
+    const beanCount = isMobile ? 8 : 14;
     for (let i = 0; i < beanCount; i++) {
       const bean = new THREE.Mesh(beanGeo, beanMat);
       const angle = (i / beanCount) * Math.PI * 2;
-      const radius = 1.9 + Math.random() * 1.65;
-      const yOffset = (Math.random() - 0.45) * 2.8;
-
-      bean.position.set(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius);
+      const radius = 2.4 + Math.random() * 1.15;
+      const yOffset = (Math.random() - 0.5) * 2.8;
+      bean.position.set(Math.cos(angle) * radius, yOffset, Math.sin(angle) * radius - 0.5);
       bean.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-
-      const crease = new THREE.Mesh(
-        new THREE.TorusGeometry(0.13, 0.012, 8, 20, Math.PI),
-        roseGoldMat
-      );
-      crease.position.z = 0.07;
-      bean.add(crease);
-
       heroGroup.add(bean);
       beans.push({
         mesh: bean,
         baseAngle: angle,
         radius,
         baseY: yOffset,
-        speed: 0.25 + Math.random() * 0.35,
+        speed: 0.18 + Math.random() * 0.25,
         bobOffset: Math.random() * Math.PI * 2,
       });
     }
-
-    const particleCount = isMobile ? 45 : 90;
-    const particleGeo = new THREE.BufferGeometry();
-    const positions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount; i++) {
-      positions[i * 3] = (Math.random() - 0.5) * 7.5;
-      positions[i * 3 + 1] = (Math.random() - 0.5) * 5.5;
-      positions[i * 3 + 2] = (Math.random() - 0.5) * 5.0;
-    }
-    particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-    const particles = new THREE.Points(
-      particleGeo,
-      new THREE.PointsMaterial({ color: 0xc78e6b, size: 0.065, transparent: true, opacity: 0.8 })
-    );
-    scene.add(particles);
 
     let targetMouseX = 0;
     let targetMouseY = 0;
     const handlePointerMove = (e) => {
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      targetMouseX = (clientX / window.innerWidth - 0.5) * 0.75;
-      targetMouseY = (clientY / window.innerHeight - 0.5) * 0.45;
+      targetMouseX = (clientX / window.innerWidth - 0.5) * 0.68;
+      targetMouseY = (clientY / window.innerHeight - 0.5) * 0.36;
     };
     window.addEventListener('mousemove', handlePointerMove, { passive: true });
     window.addEventListener('touchmove', handlePointerMove, { passive: true });
@@ -490,26 +962,55 @@ const HeroThreeDCanvas = () => {
       const t = clock.getElapsedTime();
 
       if (!prefersReducedMotion) {
-        cupGroup.rotation.y = Math.sin(t * 0.45) * 0.35 + targetMouseX * 0.5;
-        cupGroup.position.y = -0.55 + Math.sin(t * 1.1) * 0.06;
+        // Rock upper tumbler gently around its exact pouring lip pivot
+        upperPivot.rotation.z = Math.sin(t * 1.35) * 0.035;
 
-        const streamScale = 0.9 + Math.sin(t * 6) * 0.12;
-        pouringStream.scale.set(streamScale, 1, streamScale);
+        // Subtle liquid shimmer without shifting stream start/end anchors
+        streamMesh.material.emissiveIntensity = 0.22 + Math.sin(t * 10) * 0.08;
 
-        outerHalo.rotation.z = t * 0.18;
-        innerHalo.rotation.z = -t * 0.24;
+        const rippleScale = 0.85 + ((t * 1.15) % 1) * 0.95;
+        cremaRipple.scale.set(rippleScale, rippleScale, 1);
+        cremaRipple.material.opacity = (1 - ((t * 1.15) % 1)) * 0.76;
 
-        beans.forEach((b) => {
-          const currentAngle = b.baseAngle + t * b.speed * 0.4;
-          b.mesh.position.x = Math.cos(currentAngle) * b.radius;
-          b.mesh.position.z = Math.sin(currentAngle) * b.radius;
-          b.mesh.position.y = b.baseY + Math.sin(t * 1.4 + b.bobOffset) * 0.18;
-          b.mesh.rotation.x += 0.012;
-          b.mesh.rotation.y += 0.015;
+        streamBeads.forEach((b) => {
+          const u = (t * 1.35 + b.offset) % 1;
+          const pt = pourCurve.getPointAt(u);
+          b.mesh.position.copy(pt);
+          b.mesh.scale.setScalar((1 - u * 0.45) * 0.75);
         });
 
-        particles.rotation.y = t * 0.05;
-        particles.position.y = Math.sin(t * 0.6) * 0.15;
+        splashDrops.forEach((d) => {
+          const p = (t * 1.65 + d.phase) % 1;
+          const arcY = -0.39 + Math.sin(p * Math.PI) * 0.14;
+          const dist = 0.04 + p * 0.18;
+          d.mesh.position.set(
+            -0.22 + Math.cos(d.angle + t * 0.8) * dist,
+            arcY,
+            Math.sin(d.angle + t * 0.8) * dist
+          );
+          d.mesh.scale.setScalar(1 - p * 0.65);
+        });
+
+        smokeWisps.forEach((w) => {
+          const p = (t * w.speed + w.phase) % 1;
+          w.sprite.position.set(
+            w.originX + Math.sin(p * 5 + w.phase * 6) * w.drift,
+            w.originY + p * 2.15,
+            w.originZ + Math.cos(p * 4 + w.phase * 5) * 0.12
+          );
+          const scale = 0.35 + p * w.maxScale;
+          w.sprite.scale.set(scale, scale * 1.15, 1);
+          w.mat.opacity = Math.sin(p * Math.PI) * 0.36;
+        });
+
+        beans.forEach((b) => {
+          const currentAngle = b.baseAngle + t * b.speed * 0.32;
+          b.mesh.position.x = Math.cos(currentAngle) * b.radius;
+          b.mesh.position.z = Math.sin(currentAngle) * b.radius - 0.5;
+          b.mesh.position.y = b.baseY + Math.sin(t * 1.3 + b.bobOffset) * 0.14;
+          b.mesh.rotation.x += 0.01;
+          b.mesh.rotation.y += 0.012;
+        });
 
         heroGroup.rotation.y += (targetMouseX - heroGroup.rotation.y) * 0.05;
         heroGroup.rotation.x += (targetMouseY - heroGroup.rotation.x) * 0.05;
@@ -524,6 +1025,14 @@ const HeroThreeDCanvas = () => {
       window.removeEventListener('mousemove', handlePointerMove);
       window.removeEventListener('touchmove', handlePointerMove);
       window.removeEventListener('resize', handleResize);
+      smokeTexture.dispose();
+      engravedTex.map.dispose();
+      engravedTex.bumpMap.dispose();
+      foamTexture.dispose();
+      if (audioRef.current) {
+        audioRef.current.destroy();
+        audioRef.current = null;
+      }
       if (container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
@@ -533,10 +1042,39 @@ const HeroThreeDCanvas = () => {
 
   return (
     <div
-      ref={mountRef}
-      className="w-full h-[380px] sm:h-[460px] lg:h-[540px] relative cursor-grab active:cursor-grabbing"
-      aria-label="Interactive 3D ISHE Coffee Cup and Floating Coffee Beans"
-    />
+      className="relative w-full"
+      onPointerDown={handleSceneInteractionStart}
+    >
+      <div
+        ref={mountRef}
+        className="w-full h-[380px] sm:h-[460px] lg:h-[540px] relative cursor-grab active:cursor-grabbing"
+        aria-label="Interactive 3D Traditional Brass Davara and Tumbler Coffee Pour with Rising Smoke"
+      />
+
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 px-3 pb-2">
+        <span className="px-3.5 py-1.5 rounded-full bg-[#FDF7F4]/90 border border-[#C78E6B]/40 text-[11px] font-medium text-[#4A252E] tracking-wider uppercase shadow-sm">
+          Interactive 3D Davara &amp; Tumbler • Drag or move cursor
+        </span>
+
+        <button
+          type="button"
+          onClick={toggleSound}
+          aria-label={soundOn ? 'Mute water and coffee pouring sound' : 'Play water and coffee pouring sound'}
+          className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide shadow-sm border transition-all cursor-pointer ${
+            soundOn
+              ? 'bg-[#5C1A28] text-[#FDF7F4] border-[#C78E6B]'
+              : 'bg-[#FDF7F4] text-[#5C1A28] border-[#C78E6B]/60 hover:bg-[#F7EAE4]'
+          }`}
+        >
+          {soundOn ? (
+            <Volume2 className="w-3.5 h-3.5 text-[#F2C6A0]" />
+          ) : (
+            <VolumeX className="w-3.5 h-3.5 text-[#C78E6B]" />
+          )}
+          <span>{soundOn ? 'Pouring Sound On' : 'Play Pouring Sound'}</span>
+        </button>
+      </div>
+    </div>
   );
 };
 
@@ -785,9 +1323,6 @@ const HeroSection = () => {
           <div className="lg:col-span-6 relative">
             <div className="relative rounded-3xl bg-gradient-to-b from-[#FDF7F4]/60 to-[#EAD4CA]/40 border border-[#C78E6B]/35 backdrop-blur-sm shadow-2xl p-2 sm:p-4">
               <HeroThreeDCanvas />
-              <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-[#FDF7F4]/90 border border-[#C78E6B]/40 text-[11px] font-medium text-[#4A252E] tracking-wider uppercase shadow-sm whitespace-nowrap">
-                Interactive 3D • Move cursor or touch to explore
-              </div>
             </div>
           </div>
         </div>
